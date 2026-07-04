@@ -55,7 +55,7 @@ def build_pdf(v, ch):
       "defensible, reproducible analysis rather than one-off maps.")
 
     doc.add_heading("What I built", level=1)
-    p("An end-to-end, fully reproducible workflow over a 27,000-ha peri-urban "
+    p("An end-to-end, fully reproducible workflow over a 28,600-ha peri-urban "
       "agricultural landscape (Luján, Argentina), streaming Sentinel-2 data "
       "directly from AWS cloud archives — no bulk downloads, portable to any "
       "site worldwide:")
@@ -120,7 +120,7 @@ Land Cover Baseline & Change Monitoring for Carbon Projects — Sentinel-2 + Ran
 ROLE: GIS / Remote Sensing Analyst (self-directed case study)
 
 DESCRIPTION:
-Carbon projects need defensible baseline and monitoring maps of their parcels. I built a complete, reproducible pipeline over a 27,000-ha agricultural landscape in Luján, Argentina:
+Carbon projects need defensible baseline and monitoring maps of their parcels. I built a complete, reproducible pipeline over a 28,600-ha agricultural landscape in Luján, Argentina:
 
 • Cloud-free Sentinel-2 summer composites (baseline 2020/21 vs current 2025/26), streamed from AWS — no bulk downloads, portable to any site worldwide.
 • Random Forest land-cover classification (6 classes) with an independent accuracy assessment: {v['overall_accuracy']:.1%} overall accuracy, Cohen's kappa {v['kappa']:.3f} on {v['n_test']:,} test points.

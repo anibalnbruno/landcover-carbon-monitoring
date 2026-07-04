@@ -7,7 +7,7 @@ Carbon farming and nature-based projects need **defensible baseline and
 ongoing land-cover mapping** for their project areas. This repository
 implements a complete, reproducible workflow — the same deliverables required
 by carbon-project schemes such as Australia's ACCU — over a peri-urban
-agricultural landscape in Luján, Buenos Aires (≈27,000 ha):
+agricultural landscape in Luján, Buenos Aires (≈28,600 ha):
 
 1. **Cloud-free summer composites** — Sentinel-2 L2A medians (SCL-masked),
    baseline 2020/21 vs current 2025/26, streamed directly from AWS COGs
