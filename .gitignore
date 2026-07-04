@@ -1,0 +1,5 @@
+data/*.tif
+.venv/
+logs/
+__pycache__/
+nohup.out

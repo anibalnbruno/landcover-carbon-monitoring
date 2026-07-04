@@ -1,0 +1,9 @@
+pystac-client
+rasterio
+numpy
+scikit-learn
+matplotlib
+pandas
+geopandas
+shapely
+pyproj
