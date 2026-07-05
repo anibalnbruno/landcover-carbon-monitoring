@@ -92,11 +92,17 @@ var monthly = S2.filterBounds(aoi)
                 .copyProperties(img, ['system:time_start']);
     });
 
-print(ui.Chart.image.seriesByRegion({
-  imageCollection: monthly,
-  regions: lc2021.eq(2).selfMask().addBands(lc2021.eq(3).selfMask()),
-  reducer: ee.Reducer.mean(), scale: 60
-}).setOptions({title: 'Monthly NDVI — grassland vs cropland'}));
+function classSeries(classId, label) {
+  var series = monthly.map(function (img) {
+    return img.updateMask(lc2021.eq(classId));
+  });
+  print(ui.Chart.image.series({
+    imageCollection: series, region: aoi,
+    reducer: ee.Reducer.mean(), scale: 60
+  }).setOptions({title: 'Monthly NDVI — ' + label}));
+}
+classSeries(2, 'grassland / pasture');
+classSeries(3, 'cropland');
 
 // ------------------------------------------------------------- Exports ----
 Export.image.toDrive({image: lc2021.toByte(), description: 'landcover_2021',

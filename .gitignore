@@ -3,3 +3,4 @@ data/*.tif
 logs/
 __pycache__/
 nohup.out
+*.aux.xml

@@ -68,8 +68,28 @@ def main():
         "feature_importances": dict(zip(FEAT_NAMES,
                                         np.round(rf.feature_importances_, 4))),
     }
+    # Spatially blocked validation (5-km blocks): random pixel splits are
+    # optimistic under spatial autocorrelation; report both for transparency.
+    from sklearn.model_selection import GroupShuffleSplit
+    blocks = (tr["rows"][ok] // 500) * 100 + (tr["cols"][ok] // 500)
+    gss = GroupShuffleSplit(n_splits=3, test_size=C.TEST_FRACTION,
+                            random_state=C.SEED)
+    b_oa, b_kp = [], []
+    for tri, tei in gss.split(X, y, groups=blocks):
+        m = RandomForestClassifier(n_estimators=C.RF_TREES, n_jobs=-1,
+                                   random_state=C.SEED).fit(X[tri], y[tri])
+        pp = m.predict(X[tei])
+        b_oa.append(float(accuracy_score(y[tei], pp)))
+        b_kp.append(float(cohen_kappa_score(y[tei], pp)))
+    metrics["blocked_cv_5km"] = {
+        "overall_accuracy_mean": round(sum(b_oa) / 3, 4),
+        "overall_accuracy_std": round((sum((x - sum(b_oa)/3)**2 for x in b_oa)/3)**.5, 4),
+        "kappa_mean": round(sum(b_kp) / 3, 4),
+        "n_splits": 3, "block_size_m": 5000,
+    }
     (C.OUT / "validation.json").write_text(json.dumps(metrics, indent=1))
-    print(f"OA={metrics['overall_accuracy']:.3f} kappa={metrics['kappa']:.3f}")
+    print(f"OA={metrics['overall_accuracy']:.3f} kappa={metrics['kappa']:.3f} "
+          f"| blocked 5km OA={metrics['blocked_cv_5km']['overall_accuracy_mean']:.3f}")
 
     # ----- classify both dates ---------------------------------------------
     prof = U.grid_profile(U.shape10()) | {"count": 1, "dtype": "uint8", "nodata": 0}

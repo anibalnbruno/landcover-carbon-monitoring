@@ -5,17 +5,22 @@
 
 Carbon farming and nature-based projects need **defensible baseline and
 ongoing land-cover mapping** for their project areas. This repository
-implements a complete, reproducible workflow — the same deliverables required
-by carbon-project schemes such as Australia's ACCU — over a peri-urban
-agricultural landscape in Luján, Buenos Aires (≈28,600 ha):
+implements a complete, reproducible workflow — the kind of baseline and
+monitoring evidence that carbon certification schemes require from project
+proponents — over a peri-urban agricultural landscape in Luján, Buenos Aires
+(≈28,600 ha):
+
+📄 **[Read the full case study (PDF)](outputs/case_study.pdf)**
 
 1. **Cloud-free summer composites** — Sentinel-2 L2A medians (SCL-masked),
    baseline 2020/21 vs current 2025/26, streamed directly from AWS COGs
    (no bulk download).
 2. **Supervised classification** — Random Forest (300 trees) over 6 spectral
    bands + NDVI/NDWI/NDBI; 6 land-cover classes.
-3. **Honest validation** — independent 30% holdout: confusion matrix,
-   overall accuracy and Cohen's kappa (see `outputs/validation.json`).
+3. **Independent validation** — 30% random holdout (OA 87.0%, kappa 0.843)
+   **plus** a spatially blocked 5-km cross-validation (OA 81.6% ± 3.9%,
+   kappa 0.77), reported together because random pixel splits are optimistic
+   under spatial autocorrelation (see `outputs/validation.json`).
 4. **Change statistics** — full change matrix (ha) and per-parcel area
    breakdown for six example project parcels.
 5. **Monthly NDVI time series 2019–2026** per land-cover class — clearly
@@ -33,6 +38,13 @@ is included.
   2025/26 composite (both are same-season BOA reflectance medians); the
   transferred map was visually audited.
 - Example parcels are illustrative project boundaries, not cadastral data.
+- **Radiometric comparability across dates** was verified empirically
+  (post-2022 BOA offset is harmonised by Earth Search; water-target NIR
+  differs by 35 DN, grassland median NDVI 0.550 vs 0.548) —
+  see `src/check_radiometry.py`.
+- In an operational engagement, the accuracy assessment would follow the
+  good-practice protocol of Olofsson et al. (2014), with independent,
+  design-based reference samples.
 
 ## Stack
 Python · rasterio · pystac-client · scikit-learn · geopandas · matplotlib ·

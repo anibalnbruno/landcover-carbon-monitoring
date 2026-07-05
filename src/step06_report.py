@@ -49,8 +49,8 @@ def build_pdf(v, ch):
     doc.add_heading("The problem", level=1)
     p("Carbon farming and other nature-based projects must demonstrate, with "
       "verifiable evidence, what the land looked like at baseline and how it "
-      "changes during the project. Certification schemes (e.g. Australia's "
-      "ACCU) require land cover / land use mapping of project parcels, "
+      "changes during the project. Carbon certification schemes "
+      "require land cover / land use mapping of project parcels, "
       "vegetation condition monitoring, and area accounting — delivered as "
       "defensible, reproducible analysis rather than one-off maps.")
 
@@ -81,6 +81,13 @@ def build_pdf(v, ch):
     p(f"Validation: overall accuracy {v['overall_accuracy']:.1%}, Cohen's "
       f"kappa {v['kappa']:.3f} on {v['n_test']:,} independent test points.",
       bold=True)
+    b = v.get("blocked_cv_5km")
+    if b:
+        p(f"A stricter spatially blocked (5-km) cross-validation yields "
+          f"{b['overall_accuracy_mean']:.1%} ± {b['overall_accuracy_std']:.1%} "
+          f"(kappa {b['kappa_mean']:.3f}) — reported alongside the random "
+          f"holdout because random pixel splits are optimistic under spatial "
+          f"autocorrelation.")
     tc = top_changes(ch)
     p("Largest land-cover transitions 2021 → 2026: " +
       "; ".join(f"{k.lower()} ({v_:,.0f} ha)" for k, v_ in tc) + ".")
@@ -89,6 +96,10 @@ def build_pdf(v, ch):
     img("fig4_validation.png", w=4.4)
 
     doc.add_heading("Why it is defensible", level=1)
+    p("Radiometric comparability across dates was explicitly verified: "
+      "post-2022 Sentinel-2 processing adds a DN offset, harmonised by the "
+      "data provider and confirmed empirically over stable targets (water "
+      "NIR difference 35 DN; grassland median NDVI 0.550 vs 0.548).")
     p("Every number in this study can be traced to code and open data: "
       "documented assumptions, versioned scripts, independent accuracy "
       "assessment, and a method that transfers to any project area. For an "

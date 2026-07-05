@@ -176,6 +176,13 @@ def fig_validation():
                  f"Overall accuracy {m['overall_accuracy']:.1%} · "
                  f"Cohen's kappa {m['kappa']:.3f}")
     fig.colorbar(im, ax=ax, shrink=0.8, label="Row-normalised proportion")
+    if "blocked_cv_5km" in m:
+        b = m["blocked_cv_5km"]
+        fig.text(0.5, -0.02,
+                 f"Spatially blocked 5-km CV (guards against spatial "
+                 f"autocorrelation): OA {b['overall_accuracy_mean']:.1%} "
+                 f"± {b['overall_accuracy_std']:.1%} · kappa {b['kappa_mean']:.3f}",
+                 ha="center", fontsize=7.5, color="0.35")
     fig.savefig(C.OUT / "fig4_validation.png")
     plt.close(fig)
     print("fig4 ok")

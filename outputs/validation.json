@@ -122,5 +122,12 @@
   "NDVI": 0.0917,
   "NDWI": 0.1358,
   "NDBI": 0.0559
+ },
+ "blocked_cv_5km": {
+  "overall_accuracy_mean": 0.8163,
+  "overall_accuracy_std": 0.0388,
+  "kappa_mean": 0.7685,
+  "n_splits": 3,
+  "block_size_m": 5000
  }
 }
